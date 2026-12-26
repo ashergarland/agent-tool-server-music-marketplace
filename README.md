@@ -18,6 +18,9 @@ price or listing observations, not historical sales data or valuations.
 There are no collection mutations, orders, listing creation, seller operations, marketplace search,
 scraping, image handling, or valuation claims.
 
+See the [capability specification](docs/capability-specification.md) for rule ownership,
+acceptance examples, evidence, and unresolved boundaries.
+
 ## Architecture and transports
 
 `src/tools/definitions.ts` is the single Zod-backed registry. The same definitions generate runtime
