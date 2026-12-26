@@ -19,14 +19,14 @@ All examples below are synthetic and offline; IDs and prices are illustrative.
 
 ## Coverage map
 
-| Surface | Rule and controlling contract | Representative evidence and gap |
-| --- | --- | --- |
-| Four searches, four exact getters, master versions; normalized data | [MUSIC-CATALOG-001](#music-catalog-001--search-and-retrieve-catalog-data); [tool schemas](../src/tools/definitions.ts), [provider types](../src/provider/types.ts) | [Provider tests](../tests/unit/discogs.test.ts), [registry tests](../tests/unit/registry.test.ts); no live provider evidence |
-| Barcode and catalogue-number/label identification | [MUSIC-MATCH-001](#music-match-001--identify-a-release); [tool schema](../src/tools/definitions.ts) | [Service tests](../tests/unit/services.test.ts); incomplete scoring and transport boundary coverage |
-| Compare explicit pressings | [MUSIC-COMPARE-001](#music-compare-001--compare-pressings); [tool schema](../src/tools/definitions.ts) | [Service tests](../tests/unit/services.test.ts); incomplete boundary coverage |
-| Marketplace statistics and known listings | [MUSIC-MARKET-001](#music-market-001--read-gated-marketplace-data); [tool schemas](../src/tools/definitions.ts) | [Provider](../tests/unit/discogs.test.ts), [service](../tests/unit/services.test.ts), [HTTP](../tests/integration/http.test.ts) tests; no live data or permission evidence |
-| HTTP, MCP, configuration, failures and read-only boundary | [MUSIC-ACCESS-001](#music-access-001--transport-and-operating-boundaries); [configuration schema](../src/config/index.ts), [registry](../src/tools/registry.ts) | [HTTP](../tests/integration/http.test.ts), [MCP](../tests/unit/mcp.test.ts), [config](../tests/unit/config.test.ts), [guardrails](../tests/unit/guardrails.test.ts); no deployed end-to-end proof |
-| Local metadata and discovery | [MUSIC-DISCOVERY-001](#music-discovery-001--metadata-and-discovery-boundaries); [local validator](../scripts/validate-metadata.ts) | Validation checks local shapes only; no catalog submission or registry registration verified |
+| Surface                                                             | Rule and controlling contract                                                                                                                                      | Representative evidence and gap                                                                                                                                                                   |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Four searches, four exact getters, master versions; normalized data | [MUSIC-CATALOG-001](#music-catalog-001--search-and-retrieve-catalog-data); [tool schemas](../src/tools/definitions.ts), [provider types](../src/provider/types.ts) | [Provider tests](../tests/unit/discogs.test.ts), [registry tests](../tests/unit/registry.test.ts); no live provider evidence                                                                      |
+| Barcode and catalogue-number/label identification                   | [MUSIC-MATCH-001](#music-match-001--identify-a-release); [tool schema](../src/tools/definitions.ts)                                                                | [Service tests](../tests/unit/services.test.ts); incomplete scoring and transport boundary coverage                                                                                               |
+| Compare explicit pressings                                          | [MUSIC-COMPARE-001](#music-compare-001--compare-pressings); [tool schema](../src/tools/definitions.ts)                                                             | [Service tests](../tests/unit/services.test.ts); incomplete boundary coverage                                                                                                                     |
+| Marketplace statistics and known listings                           | [MUSIC-MARKET-001](#music-market-001--read-gated-marketplace-data); [tool schemas](../src/tools/definitions.ts)                                                    | [Provider](../tests/unit/discogs.test.ts), [service](../tests/unit/services.test.ts), [HTTP](../tests/integration/http.test.ts) tests; no live data or permission evidence                        |
+| HTTP, MCP, configuration, failures and read-only boundary           | [MUSIC-ACCESS-001](#music-access-001--transport-and-operating-boundaries); [configuration schema](../src/config/index.ts), [registry](../src/tools/registry.ts)    | [HTTP](../tests/integration/http.test.ts), [MCP](../tests/unit/mcp.test.ts), [config](../tests/unit/config.test.ts), [guardrails](../tests/unit/guardrails.test.ts); no deployed end-to-end proof |
+| Local metadata and discovery                                        | [MUSIC-DISCOVERY-001](#music-discovery-001--metadata-and-discovery-boundaries); [local validator](../scripts/validate-metadata.ts)                                 | Validation checks local shapes only; no catalog submission or registry registration verified                                                                                                      |
 
 Unless stated otherwise, each rule's owner, lifecycle, evidence and revision are as above. The
 [definitions](../src/tools/definitions.ts) are the controlling machine-readable tool contracts;
@@ -42,15 +42,15 @@ to 1 and 25 respectively and must be integers from 1 to 100. Optional `year` is 
 1800 to 2200. Calls need the provider configuration in
 [MUSIC-ACCESS-001](#music-access-001--transport-and-operating-boundaries).
 
-| Tool | Input beyond pagination | Observed result |
-| --- | --- | --- |
-| `discogs_search_artists`, `discogs_search_labels` | `query` | Artist or label candidates |
-| `discogs_search_masters` | `query`; optional `artist`, `title`, `country`, `year`, `format` | Master candidates |
-| `discogs_search_releases` | `query`; optional `artist`, `title`, `label`, `catalogueNumber`, `barcode`, `country`, `year`, `format` | Release candidates, not an identified pressing |
-| `discogs_get_artist`, `discogs_get_label` | `artistId` or `labelId` | Artist with aliases or label with optional parent |
-| `discogs_get_master` | `masterId` | Master with `mainReleaseId`, artists and tracklist |
-| `discogs_list_master_versions` | `masterId`; optional `country`, `label`, `format`, `released` (trimmed, 1–20 characters) | Paginated release candidates belonging to the master |
-| `discogs_get_release` | `releaseId` | Pressing-level release metadata |
+| Tool                                              | Input beyond pagination                                                                                 | Observed result                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `discogs_search_artists`, `discogs_search_labels` | `query`                                                                                                 | Artist or label candidates                           |
+| `discogs_search_masters`                          | `query`; optional `artist`, `title`, `country`, `year`, `format`                                        | Master candidates                                    |
+| `discogs_search_releases`                         | `query`; optional `artist`, `title`, `label`, `catalogueNumber`, `barcode`, `country`, `year`, `format` | Release candidates, not an identified pressing       |
+| `discogs_get_artist`, `discogs_get_label`         | `artistId` or `labelId`                                                                                 | Artist with aliases or label with optional parent    |
+| `discogs_get_master`                              | `masterId`                                                                                              | Master with `mainReleaseId`, artists and tracklist   |
+| `discogs_list_master_versions`                    | `masterId`; optional `country`, `label`, `format`, `released` (trimmed, 1–20 characters)                | Paginated release candidates belonging to the master |
+| `discogs_get_release`                             | `releaseId`                                                                                             | Pressing-level release metadata                      |
 
 A master groups versions; its main release reference does not identify a caller's physical pressing.
 Release details include artists, label credits and catalogue numbers, format details, identifiers
